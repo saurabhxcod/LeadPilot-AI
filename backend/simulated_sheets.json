@@ -1,0 +1,26 @@
+[
+    {
+        "row_index": 1,
+        "Name": "Aarav Sharma",
+        "Phone Number": "+919876543210",
+        "Email": "aarav.sharma@gmail.com",
+        "City": "Mumbai",
+        "Interest": "BTech CS",
+        "Message": "I want admission details for computer science and placement packages.",
+        "Status": "New",
+        "Score": "",
+        "Priority": ""
+    },
+    {
+        "row_index": 2,
+        "Name": "Priya Nair",
+        "Phone Number": "+918765432109",
+        "Email": "priya.nair@yahoo.com",
+        "City": "Bangalore",
+        "Interest": "MBA Marketing",
+        "Message": "What is the fee structure for MBA in Marketing? Do you provide executive weekend batches?",
+        "Status": "New",
+        "Score": "",
+        "Priority": ""
+    }
+]
