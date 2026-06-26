@@ -9,7 +9,13 @@ class User(Base):
     name = Column(String, nullable=False)
     email = Column(String, unique=True, index=True, nullable=False)
     password = Column(String, nullable=False)
+<<<<<<< HEAD
     role = Column(String, default="Sales Executive")
 
+=======
+    role = Column(String, default="Sales Executive")  # "Admin" or "Sales Executive"
+    
+    # Relationships
+>>>>>>> origin/main
     assigned_leads = relationship("Lead", back_populates="assigned_executive")
     notifications = relationship("Notification", back_populates="user")

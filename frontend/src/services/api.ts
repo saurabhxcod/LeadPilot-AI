@@ -62,10 +62,13 @@ export const authApi = {
     const response = await api.get('/auth/users');
     return response.data;
   },
+<<<<<<< HEAD
   createUser: async (data: { name: string; email: string; role: string; password?: string }) => {
     const response = await api.post('/auth/users', data);
     return response.data;
   },
+=======
+>>>>>>> origin/main
 };
 
 export const leadsApi = {
@@ -141,6 +144,7 @@ export const whatsappApi = {
     const response = await api.post(`/whatsapp/simulate-incoming?phone=${encodeURIComponent(phone)}&message=${encodeURIComponent(message)}`);
     return response.data;
   },
+<<<<<<< HEAD
   getTemplates: async () => {
     const response = await api.get('/whatsapp/templates');
     return response.data;
@@ -149,6 +153,8 @@ export const whatsappApi = {
     const response = await api.get('/whatsapp/status');
     return response.data;
   },
+=======
+>>>>>>> origin/main
 };
 
 export const notificationsApi = {

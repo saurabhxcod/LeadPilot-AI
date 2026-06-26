@@ -17,7 +17,11 @@ const COLUMNS = [
   { id: 'Contacted', title: 'Contacted', color: 'border-t-info/60 bg-info/5' },
   { id: 'Follow-Up Scheduled', title: 'Follow-Up', color: 'border-t-warning/60 bg-warning/5' },
   { id: 'Interested', title: 'Interested', color: 'border-t-secondary/60 bg-secondary/5' },
+<<<<<<< HEAD
   { id: 'Qualified', title: 'Qualified', color: 'border-t-accent/60 bg-accent/5' },
+=======
+  { id: 'Qualified', title: 'Qualified', color: 'border-t-purple-500/60 bg-purple-500/5' },
+>>>>>>> origin/main
   { id: 'Converted', title: 'Converted', color: 'border-t-success/60 bg-success/5' },
   { id: 'Lost', title: 'Lost', color: 'border-t-danger/60 bg-danger/5' }
 ];
@@ -273,7 +277,11 @@ export const Kanban: React.FC = () => {
               key={col.id}
               onDragOver={handleDragOver}
               onDrop={(e) => handleDrop(e, col.id)}
+<<<<<<< HEAD
               className="w-80 shrink-0 flex flex-col rounded-2xl border border-white/5 bg-card/20 backdrop-blur-sm overflow-hidden"
+=======
+              className="w-80 shrink-0 flex flex-col rounded-2xl border border-white/5 bg-[#0e1628]/40 overflow-hidden"
+>>>>>>> origin/main
             >
               {/* Column Header */}
               <div className={`p-4 border-t-4 ${col.color} border-b border-white/5 flex items-center justify-between`}>
@@ -298,6 +306,7 @@ export const Kanban: React.FC = () => {
                         draggable
                         onDragStart={(e) => handleDragStart(e, lead.id)}
                         onClick={() => { setSelectedLead(lead); setActiveTab('info'); }}
+<<<<<<< HEAD
                         className="p-4 rounded-xl bg-card/90 border border-white/5 hover:border-primary/40 transition-all duration-300 shadow-md hover:shadow-[0_0_15px_-3px_rgba(218,164,100,0.12)] cursor-grab active:cursor-grabbing hover:translate-y-[-2px] relative overflow-hidden"
                       >
                         {/* Priority visual strip */}
@@ -306,6 +315,11 @@ export const Kanban: React.FC = () => {
                         }`} />
                         
                         <div className="flex justify-between items-start mb-2 mt-1">
+=======
+                        className="p-4 rounded-xl bg-[#161f31]/90 border border-white/5 hover:border-primary/45 transition-all shadow-md cursor-grab active:cursor-grabbing hover:translate-y-[-1px]"
+                      >
+                        <div className="flex justify-between items-start mb-2">
+>>>>>>> origin/main
                           <span className={`text-[10px] font-bold px-2 py-0.5 rounded-full ${getPriorityColor(lead.priority)}`}>
                             {lead.priority}
                           </span>
@@ -338,7 +352,11 @@ export const Kanban: React.FC = () => {
 
       {/* Right Drawer (Lead Detail Center) */}
       {selectedLead && (
+<<<<<<< HEAD
         <div className="absolute top-0 right-0 w-[30rem] h-full bg-card border-l border-white/10 shadow-2xl flex flex-col z-30 animate-in slide-in-from-right duration-300">
+=======
+        <div className="absolute top-0 right-0 w-[30rem] h-full bg-[#111827] border-l border-white/10 shadow-2xl flex flex-col z-30 animate-in slide-in-from-right duration-300">
+>>>>>>> origin/main
           {/* Drawer Header */}
           <div className="p-6 border-b border-white/5 flex items-start justify-between bg-black/10">
             <div>
@@ -418,7 +436,11 @@ export const Kanban: React.FC = () => {
                   <select
                     value={editAssignee}
                     onChange={(e) => setEditAssignee(e.target.value === '' ? '' : parseInt(e.target.value))}
+<<<<<<< HEAD
                     className="w-full px-3 py-2 bg-[#131a29] border border-white/10 rounded-lg text-white text-xs focus:outline-none focus:border-primary cursor-pointer"
+=======
+                    className="w-full px-3 py-2 bg-[#1e273e] border border-white/10 rounded-lg text-white text-xs focus:outline-none focus:border-primary cursor-pointer"
+>>>>>>> origin/main
                   >
                     <option value="">Unassigned</option>
                     {executives.map((exec) => (
@@ -606,7 +628,11 @@ export const Kanban: React.FC = () => {
                       Generate AI Follow-up Message
                     </button>
                   ) : (
+<<<<<<< HEAD
                     <div className="bg-card p-3 rounded-xl border border-primary/20 text-xs">
+=======
+                    <div className="bg-[#1e273e] p-3 rounded-xl border border-primary/20 text-xs">
+>>>>>>> origin/main
                       <div className="flex justify-between items-center mb-2">
                         <span className="font-bold text-primary flex items-center gap-1">
                           <Sparkles className="h-3.5 w-3.5" />
@@ -628,7 +654,11 @@ export const Kanban: React.FC = () => {
                       <button
                         onClick={handleSendFollowupDraft}
                         disabled={sendingMsg}
+<<<<<<< HEAD
                         className="w-full mt-2 py-2 bg-gradient-to-r from-primary to-secondary hover:from-secondary hover:to-accent text-text-dark font-bold rounded-lg text-[10px] uppercase tracking-wider shadow shadow-primary/25 cursor-pointer"
+=======
+                        className="w-full mt-2 py-2 bg-gradient-to-r from-primary to-[#8b5cf6] text-white font-semibold rounded-lg text-[10px] uppercase tracking-wider shadow shadow-primary/25 cursor-pointer"
+>>>>>>> origin/main
                       >
                         Approve & Send via WhatsApp
                       </button>

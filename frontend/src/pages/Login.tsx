@@ -1,6 +1,7 @@
 import React, { useState } from 'react';
 import { useNavigate, Link } from 'react-router-dom';
 import { useAuth } from '../context/AuthContext';
+<<<<<<< HEAD
 import { Mail, Lock, Eye, EyeOff, AlertCircle, ArrowRight } from 'lucide-react';
 
 export const Login: React.FC = () => {
@@ -11,6 +12,17 @@ export const Login: React.FC = () => {
   const [loading, setLoading]   = useState(false);
   const { login }               = useAuth();
   const navigate                = useNavigate();
+=======
+import { KeyRound, Mail, Sparkles, AlertCircle } from 'lucide-react';
+
+export const Login: React.FC = () => {
+  const [email, setEmail] = useState('');
+  const [password, setPassword] = useState('');
+  const [error, setError] = useState('');
+  const [loading, setLoading] = useState(false);
+  const { login } = useAuth();
+  const navigate = useNavigate();
+>>>>>>> origin/main
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -20,13 +32,18 @@ export const Login: React.FC = () => {
       await login(email, password);
       navigate('/');
     } catch (err: any) {
+<<<<<<< HEAD
       setError(err.response?.data?.detail || 'Invalid email or password. Please try again.');
+=======
+      setError(err.response?.data?.detail || 'Invalid email or password');
+>>>>>>> origin/main
     } finally {
       setLoading(false);
     }
   };
 
   return (
+<<<<<<< HEAD
     <div
       className="min-h-screen flex overflow-hidden"
       style={{ background: 'var(--bg-app)' }}
@@ -254,10 +271,93 @@ export const Login: React.FC = () => {
           <p className="text-center text-[12px] mt-6" style={{ color: 'rgba(255,255,255,0.25)' }}>
             Enterprise-grade security · SOC2 Compliant
           </p>
+=======
+    <div className="relative min-h-screen flex items-center justify-center overflow-hidden bg-background">
+      {/* Decorative Glow Orbs */}
+      <div className="absolute top-1/4 left-1/4 w-96 h-96 bg-primary/20 rounded-full blur-[120px] pointer-events-none" />
+      <div className="absolute bottom-1/4 right-1/4 w-96 h-96 bg-secondary/15 rounded-full blur-[120px] pointer-events-none" />
+
+      <div className="w-full max-w-md p-8 m-4 rounded-2xl glass-panel relative z-10 border border-white/5 shadow-2xl">
+        {/* Header */}
+        <div className="text-center mb-8">
+          <div className="inline-flex p-3 rounded-xl bg-primary/10 text-primary mb-3 shadow-inner">
+            <Sparkles className="h-6 w-6" />
+          </div>
+          <h2 className="text-3xl font-extrabold tracking-tight text-white">
+            LeadPilot <span className="gradient-text">AI</span>
+          </h2>
+          <p className="text-sm text-text-muted mt-2">
+            AI-Powered WhatsApp CRM & Lead Automation
+          </p>
+        </div>
+
+        {/* Error Alert */}
+        {error && (
+          <div className="flex items-center gap-3 p-3 rounded-lg bg-danger/10 border border-danger/20 text-danger text-sm mb-6 animate-pulse">
+            <AlertCircle className="h-5 w-5 shrink-0" />
+            <span>{error}</span>
+          </div>
+        )}
+
+        {/* Form */}
+        <form onSubmit={handleSubmit} className="space-y-5">
+          <div>
+            <label className="block text-xs font-semibold text-text-muted uppercase tracking-wider mb-2">
+              Email Address
+            </label>
+            <div className="relative">
+              <Mail className="absolute left-3 top-3.5 h-5 w-5 text-text-muted pointer-events-none" />
+              <input
+                type="email"
+                required
+                value={email}
+                onChange={(e) => setEmail(e.target.value)}
+                placeholder="you@company.com"
+                className="w-full pl-10 pr-4 py-3 bg-white/[0.03] border border-white/10 rounded-xl text-white placeholder-white/20 focus:outline-none focus:border-primary focus:ring-1 focus:ring-primary/50 transition-all text-sm"
+              />
+            </div>
+          </div>
+
+          <div>
+            <label className="block text-xs font-semibold text-text-muted uppercase tracking-wider mb-2">
+              Password
+            </label>
+            <div className="relative">
+              <KeyRound className="absolute left-3 top-3.5 h-5 w-5 text-text-muted pointer-events-none" />
+              <input
+                type="password"
+                required
+                value={password}
+                onChange={(e) => setPassword(e.target.value)}
+                placeholder="••••••••"
+                className="w-full pl-10 pr-4 py-3 bg-white/[0.03] border border-white/10 rounded-xl text-white placeholder-white/20 focus:outline-none focus:border-primary focus:ring-1 focus:ring-primary/50 transition-all text-sm"
+              />
+            </div>
+          </div>
+
+          <button
+            type="submit"
+            disabled={loading}
+            className="w-full py-3.5 mt-2 bg-gradient-to-r from-primary to-[#8b5cf6] hover:from-[#a855f7] hover:to-[#6366f1] text-white font-semibold rounded-xl transition-all duration-300 shadow-lg shadow-primary/25 hover:shadow-primary/45 disabled:opacity-50 text-sm cursor-pointer"
+          >
+            {loading ? 'Authenticating...' : 'Sign In'}
+          </button>
+        </form>
+
+        {/* Footer */}
+        <div className="text-center mt-6 text-xs text-text-muted">
+          Don't have an account?{' '}
+          <Link to="/register" className="text-primary hover:underline font-semibold">
+            Create Account
+          </Link>
+>>>>>>> origin/main
         </div>
       </div>
     </div>
   );
 };
+<<<<<<< HEAD
 
+=======
+>>>>>>> origin/main
 export default Login;

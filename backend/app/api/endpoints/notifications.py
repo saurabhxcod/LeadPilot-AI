@@ -24,6 +24,7 @@ def read_notifications(
         Notification.created_at.desc()
     ).all()
 
+<<<<<<< HEAD
 @router.put("/mark-all-read", response_model=List[NotificationOut])
 def mark_all_notifications_as_read(
     db: Session = Depends(get_db),
@@ -48,6 +49,8 @@ def mark_all_notifications_as_read(
         Notification.user_id == current_user.id
     ).order_by(Notification.created_at.desc()).all()
 
+=======
+>>>>>>> origin/main
 @router.put("/{notification_id}", response_model=NotificationOut)
 def update_notification(
     notification_id: int,
@@ -71,3 +74,30 @@ def update_notification(
     db.commit()
     db.refresh(notification)
     return notification
+<<<<<<< HEAD
+=======
+
+@router.put("/mark-all-read", response_model=List[NotificationOut])
+def mark_all_notifications_as_read(
+    db: Session = Depends(get_db),
+    current_user: User = Depends(deps.get_current_user)
+):
+    """
+    Mark all unread notifications for the current user as read.
+    """
+    notifications = db.query(Notification).filter(
+        Notification.user_id == current_user.id,
+        Notification.status == "Unread"
+    ).all()
+    
+    for notification in notifications:
+        notification.status = "Read"
+        db.add(notification)
+        
+    db.commit()
+    
+    # Return all notifications
+    return db.query(Notification).filter(
+        Notification.user_id == current_user.id
+    ).order_by(Notification.created_at.desc()).all()
+>>>>>>> origin/main

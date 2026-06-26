@@ -1,111 +1,108 @@
 <div align="center">
-  <img src="https://raw.githubusercontent.com/lucide-icons/lucide/main/icons/rocket.svg" width="80" alt="LeadPilot AI Logo">
+  <img src="https://via.placeholder.com/150/000000/FFFFFF/?text=LeadPilot+AI" alt="LeadPilot AI Logo" width="150" height="150" style="border-radius: 20px; box-shadow: 0 4px 14px rgba(0,0,0,0.1); margin-bottom: 20px;" />
   
-  <h1 align="center">LeadPilot AI</h1>
-
-  <p align="center">
-    <strong>An intelligent, autonomous lead management system engineered for high-performance sales teams.</strong>
-  </p>
-
-  <p align="center">
-    <a href="#features">Features</a> •
-    <a href="#architecture">Architecture</a> •
-    <a href="#quick-start">Quick Start</a> •
-    <a href="#tech-stack">Tech Stack</a>
-  </p>
+  <h1 style="margin: 0; font-size: 3em; font-weight: 800; letter-spacing: -1px;">LeadPilot AI 🚀</h1>
+  <p style="font-size: 1.2em; color: #666;"><b>Next-Generation Intelligent Lead Management & Engagement Platform</b></p>
   
-  <p align="center">
-    <img src="https://img.shields.io/badge/FastAPI-005571?style=for-the-badge&logo=fastapi" alt="FastAPI" />
-    <img src="https://img.shields.io/badge/React-20232A?style=for-the-badge&logo=react&logoColor=61DAFB" alt="React" />
-    <img src="https://img.shields.io/badge/Vite-B73BFE?style=for-the-badge&logo=vite&logoColor=FFD62E" alt="Vite" />
-    <img src="https://img.shields.io/badge/PostgreSQL-316192?style=for-the-badge&logo=postgresql&logoColor=white" alt="PostgreSQL" />
-    <img src="https://img.shields.io/badge/Google_Gemini-8E75B2?style=for-the-badge&logo=google&logoColor=white" alt="Google GenAI" />
+  <p>
+    <a href="https://reactjs.org/"><img src="https://img.shields.io/badge/React-20232A?style=for-the-badge&logo=react&logoColor=61DAFB" alt="React" /></a>
+    <a href="https://fastapi.tiangolo.com/"><img src="https://img.shields.io/badge/FastAPI-005571?style=for-the-badge&logo=fastapi" alt="FastAPI" /></a>
+    <a href="https://www.postgresql.org/"><img src="https://img.shields.io/badge/PostgreSQL-316192?style=for-the-badge&logo=postgresql&logoColor=white" alt="PostgreSQL" /></a>
+    <a href="https://tailwindcss.com/"><img src="https://img.shields.io/badge/Tailwind_CSS-38B2AC?style=for-the-badge&logo=tailwind-css&logoColor=white" alt="TailwindCSS" /></a>
   </p>
 </div>
 
 ---
 
-## ✦ Vision
+## 🌟 Overview
 
-LeadPilot AI bridges the gap between raw data and actionable sales intelligence. Built with modern industrial design principles—**minimalism, function, and performance**—it orchestrates complex workflows across Google Sheets, WhatsApp, and internal CRMs using advanced generative AI.
+**LeadPilot AI** is an advanced, AI-driven platform designed to supercharge your lead generation, qualification, and engagement pipelines. Built with industrial-grade architecture, it seamlessly integrates with Google Sheets, automates WhatsApp communication, and leverages Google GenAI to intelligently process and convert leads at scale.
 
-## ✦ Key Features
+## 🚀 Key Features
 
-| Capability | Description |
-| :--- | :--- |
-| **🤖 AI-Powered Intelligence** | Leverages Google GenAI to analyze leads, synthesize context, and propose next actions autonomously. |
-| **📱 Omnichannel Comms** | Built-in WhatsApp and Email orchestration, ensuring leads are engaged where they are most active. |
-| **📊 Sheets Synchronization** | Bidirectional real-time syncing with Google Sheets. Edit your sheet, update your CRM; edit your CRM, update your sheet. |
-| **⚡ Real-Time Dashboard** | A buttery-smooth, framer-motion powered React interface giving you instantaneous insights into your pipeline. |
-| **🔒 Enterprise Security** | Full OAuth2 + JWT implementation, bcrypt hashing, and rigid role-based access controls via FastAPI. |
+- 🧠 **AI-Powered Insights:** Automatically qualify and analyze leads using Google GenAI.
+- 💬 **WhatsApp Automation:** Engage prospects instantly with intelligent WhatsApp workflows.
+- 📊 **Google Sheets Sync:** Two-way synchronization with Google Sheets for effortless CRM management.
+- ⚡ **High-Performance Backend:** Asynchronous processing with FastAPI and PostgreSQL.
+- 🎨 **Modern Interface:** A sleek, responsive dashboard built with React, Vite, Tailwind CSS, and Framer Motion.
 
-## ✦ Architecture
+## 🛠️ Technology Stack
 
-Our stack is decoupled to ensure horizontal scalability and maintain absolute separation of concerns.
+### **Frontend**
+- **Framework:** React 19 + TypeScript
+- **Build Tool:** Vite
+- **Styling:** Tailwind CSS & Framer Motion
+- **Icons:** Lucide React
+- **Charts:** Recharts
 
-```mermaid
-graph TD;
-    Client[Client UI / React & Tailwind] -->|REST API| Gateway(FastAPI Gateway)
-    Gateway --> Auth[Auth & Security]
-    Gateway --> AI[GenAI Engine]
-    Gateway --> Integrations[Third-Party Orchestrator]
-    
-    Integrations --> Sheets[(Google Sheets)]
-    Integrations --> WhatsApp[(WhatsApp API)]
-    
-    AI -.-> Gemini(Google Gemini API)
-    Auth --> DB[(PostgreSQL Database)]
+### **Backend**
+- **Framework:** FastAPI (Python)
+- **Database:** PostgreSQL & SQLAlchemy ORM
+- **AI Integration:** Google GenAI
+- **Security:** Passlib, JWT (python-jose)
+- **APIs:** Google Sheets API, WhatsApp API
+
+## 📂 Project Structure
+
+```text
+LeadPilot AI/
+├── backend/                  # FastAPI Backend Services
+│   ├── app/                  # Core application logic
+│   │   ├── api/              # API Endpoints
+│   │   ├── core/             # Configuration and Security
+│   │   ├── models/           # SQLAlchemy Database Models
+│   │   ├── schemas/          # Pydantic Validation Schemas
+│   │   └── services/         # Business Logic & Integrations
+│   └── requirements.txt      # Python dependencies
+└── frontend/                 # React Frontend Application
+    ├── src/                  # UI Components and Pages
+    ├── public/               # Static Assets
+    ├── package.json          # Node dependencies
+    └── tailwind.config.js    # Tailwind configuration
 ```
 
-## ✦ Tech Stack
+## 🏁 Getting Started
 
-**Frontend (The Glass Interface):**
-*   **Core:** React 19 + TypeScript + Vite
-*   **Styling:** Tailwind CSS + PostCSS
-*   **Animation & Visualization:** Framer Motion + Recharts
-*   **Icons:** Lucide React
+### Prerequisites
+- Python 3.9+
+- Node.js 18+
+- PostgreSQL Server
 
-**Backend (The Engine):**
-*   **Framework:** FastAPI (Python)
-*   **ORM & Database:** SQLAlchemy + PostgreSQL
-*   **Authentication:** JWT (Python-Jose) + Passlib
-*   **Integrations:** Google GenAI, Google API Client
+### Backend Setup
+1. Navigate to the backend directory:
+   ```bash
+   cd backend
+   ```
+2. Install dependencies:
+   ```bash
+   pip install -r requirements.txt
+   ```
+3. Configure environment variables (create a `.env` file based on `.env.example`).
+4. Start the server:
+   ```bash
+   uvicorn app.main:app --reload
+   ```
 
-## ✦ Quick Start
+### Frontend Setup
+1. Navigate to the frontend directory:
+   ```bash
+   cd frontend
+   ```
+2. Install dependencies:
+   ```bash
+   npm install
+   ```
+3. Start the development server:
+   ```bash
+   npm run dev
+   ```
 
-### 1. Clone & Core Setup
-
-```bash
-git clone https://github.com/your-username/leadpilot-ai.git
-cd leadpilot-ai
-```
-
-### 2. Ignite the Engine (Backend)
-
-```bash
-cd backend
-python -m venv venv
-source venv/bin/activate  # On Windows: venv\Scripts\activate
-pip install -r requirements.txt
-uvicorn app.main:app --reload
-```
-*(Ensure you have configured `.env`, `sheets_service_account.json` as per the setup guides).*
-
-### 3. Launch the Interface (Frontend)
-
-```bash
-cd frontend
-npm install
-npm run dev
-```
-
-## ✦ Documentation
-
-For deep-dives into specific modules, refer to our internal guides:
-- [Google Sheets Integration Guide](backend/google_sheets_setup_guide.md)
-- [WhatsApp Setup Architecture](backend/whatsapp_setup_guide.md)
+## 🔐 Configuration Guides
+Detailed guides for third-party integrations can be found in the backend directory:
+- [Google Sheets Setup Guide](./backend/google_sheets_setup_guide.md)
+- [WhatsApp Setup Guide](./backend/whatsapp_setup_guide.md)
 
 ---
 <div align="center">
-  <sub>Designed & Engineered for the Future of Sales.</sub>
+  <i>Designed with precision for modern sales teams.</i>
 </div>

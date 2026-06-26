@@ -8,6 +8,7 @@ export default {
   theme: {
     extend: {
       colors: {
+<<<<<<< HEAD
         background: '#0F1117',
         surface:    'rgba(255,255,255,0.06)',
         card:       'rgba(255,255,255,0.08)',
@@ -51,6 +52,42 @@ export default {
         'float':       'float 3s ease-in-out infinite',
         'pulse-glow':  'pulse-glow 2.5s ease infinite',
       },
+=======
+        border: "hsl(var(--border-muted))",
+        background: "hsl(var(--bg-app))",
+        card: {
+          DEFAULT: "hsl(var(--bg-card))",
+          hover: "hsl(var(--bg-card-hover))"
+        },
+        primary: {
+          DEFAULT: "hsl(var(--primary))",
+          glow: "hsl(var(--primary-glow))"
+        },
+        secondary: {
+          DEFAULT: "hsl(var(--secondary))"
+        },
+        success: {
+          DEFAULT: "hsl(var(--success))"
+        },
+        warning: {
+          DEFAULT: "hsl(var(--warning))"
+        },
+        danger: {
+          DEFAULT: "hsl(var(--danger))"
+        },
+        info: {
+          DEFAULT: "hsl(var(--info))"
+        },
+        text: {
+          main: "hsl(var(--text-main))",
+          muted: "hsl(var(--text-muted))",
+          dark: "hsl(var(--text-dark))"
+        }
+      },
+      fontFamily: {
+        sans: ["var(--font-sans)", "system-ui", "sans-serif"]
+      }
+>>>>>>> origin/main
     },
   },
   plugins: [],

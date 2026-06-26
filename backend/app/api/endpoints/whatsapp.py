@@ -1,5 +1,9 @@
 import logging
+<<<<<<< HEAD
 from typing import Dict, Any, List
+=======
+from typing import Dict, Any, Optional
+>>>>>>> origin/main
 from fastapi import APIRouter, Depends, HTTPException, Query, status, Response
 from sqlalchemy.orm import Session
 from app.api import deps
@@ -72,6 +76,7 @@ def process_webhook_events(
         msg = messages[0]
         sender_phone = msg.get("from")  # Lead's phone number
         text_body = msg.get("text", {}).get("body", "")
+<<<<<<< HEAD
         incoming_msg_id = msg.get("id")
         
         if text_body and sender_phone:
@@ -79,6 +84,10 @@ def process_webhook_events(
             if incoming_msg_id:
                 whatsapp_service.mark_message_read(incoming_msg_id)
             
+=======
+        
+        if text_body and sender_phone:
+>>>>>>> origin/main
             # Clean phone and query lead
             # Try to match leads with phone matching sender_phone
             lead = db.query(Lead).filter(
@@ -231,6 +240,7 @@ def simulate_incoming_message(
         "sentiment": sentiment,
         "details": "Simulated reply logged in timeline."
     }
+<<<<<<< HEAD
 @router.get("/templates", response_model=List[Dict])
 def get_whatsapp_templates(
     current_user: User = Depends(deps.get_current_user)
@@ -257,3 +267,5 @@ def get_whatsapp_status(
         "api_version": "v20.0",
         "connected": not whatsapp_service.simulation,
     }
+=======
+>>>>>>> origin/main
